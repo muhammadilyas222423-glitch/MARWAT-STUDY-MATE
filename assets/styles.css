@@ -1,0 +1,305 @@
+/* MARWAT STUDY MATE - Design System Stylesheet
+ * Palette:
+ *   Navy:       #0B1F3A
+ *   Blue:       #2563EB
+ *   Light Blue: #EAF3FF
+ *   White:      #FFFFFF
+ *   Slate:      #334155
+ *   Muted:      #64748B
+ *   Border:     #CBD5E1 / #E2E8F0
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  --msm-navy: #0B1F3A;
+  --msm-navy-soft: #132B4F;
+  --msm-blue: #2563EB;
+  --msm-blue-hover: #1D4ED8;
+  --msm-light-blue: #EAF3FF;
+  --msm-surface: #FFFFFF;
+  --msm-surface-alt: #F8FAFC;
+  --msm-slate: #334155;
+  --msm-muted: #64748B;
+  --msm-border: #E2E8F0;
+  --msm-success-bg: #ECFDF5;
+  --msm-success-fg: #065F46;
+  --msm-warn-bg: #FFFBEB;
+  --msm-warn-fg: #92400E;
+  --msm-danger-bg: #FEF2F2;
+  --msm-danger-fg: #991B1B;
+  --msm-radius: 14px;
+  --msm-radius-sm: 10px;
+  --msm-shadow: 0 4px 18px rgba(11, 31, 58, 0.06);
+  --msm-shadow-hover: 0 10px 28px rgba(11, 31, 58, 0.11);
+  --msm-font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --msm-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html, body, .stApp {
+  font-family: var(--msm-font-body);
+  color: var(--msm-slate);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .msm-heading {
+  font-family: var(--msm-font-heading);
+  color: var(--msm-navy);
+  letter-spacing: -0.02em;
+}
+
+/* Visible accessible focus outlines */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+
+/* Hero Banner */
+.msm-hero {
+  background: linear-gradient(135deg, #0B1F3A 0%, #163A6B 62%, #2563EB 100%);
+  color: #FFFFFF;
+  border-radius: var(--msm-radius);
+  padding: 2.25rem 2.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--msm-shadow);
+}
+
+.msm-hero-eyebrow {
+  display: inline-block;
+  background: rgba(234, 243, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #EAF3FF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.msm-hero h1 {
+  color: #FFFFFF;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 0.55rem 0;
+}
+
+.msm-hero p {
+  color: #E2E8F0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 64ch;
+  margin: 0;
+}
+
+/* Brand Header Row */
+.msm-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.msm-brand-row img {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.msm-brand-name {
+  font-family: var(--msm-font-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.msm-brand-sub {
+  font-size: 0.85rem;
+  color: #CBD5E1;
+}
+
+/* Cards */
+.msm-card {
+  background: var(--msm-surface);
+  border: 1px solid var(--msm-border);
+  border-radius: var(--msm-radius);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--msm-shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  margin-bottom: 1rem;
+}
+
+.msm-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--msm-shadow-hover);
+  border-color: #BFDBFE;
+}
+
+.msm-card h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.4rem 0;
+  color: var(--msm-navy);
+}
+
+.msm-card p {
+  margin: 0;
+  color: var(--msm-slate);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* Stat / Status Badges */
+.msm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.msm-badge-ok {
+  background: var(--msm-success-bg);
+  color: var(--msm-success-fg);
+}
+
+.msm-badge-warn {
+  background: var(--msm-warn-bg);
+  color: var(--msm-warn-fg);
+}
+
+.msm-badge-error {
+  background: var(--msm-danger-bg);
+  color: var(--msm-danger-fg);
+}
+
+.msm-badge-info {
+  background: var(--msm-light-blue);
+  color: var(--msm-blue);
+}
+
+/* Owner Card & Avatar */
+.msm-owner-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: var(--msm-surface);
+  border: 1px solid var(--msm-border);
+  border-radius: var(--msm-radius);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--msm-shadow);
+  flex-wrap: wrap;
+}
+
+.msm-owner-avatar-img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid var(--msm-light-blue);
+  box-shadow: 0 4px 12px rgba(11, 31, 58, 0.14);
+  flex-shrink: 0;
+}
+
+.msm-owner-avatar-initials {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0B1F3A, #2563EB);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--msm-font-heading);
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  border: 3px solid var(--msm-light-blue);
+  box-shadow: 0 4px 12px rgba(11, 31, 58, 0.14);
+  flex-shrink: 0;
+}
+
+.msm-owner-meta h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.15rem;
+  color: var(--msm-navy);
+}
+
+.msm-owner-meta p {
+  margin: 0.1rem 0;
+  color: var(--msm-slate);
+  font-size: 0.93rem;
+}
+
+/* Key/Value Grid */
+.msm-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.msm-kv-item {
+  background: var(--msm-surface-alt);
+  border: 1px solid var(--msm-border);
+  border-radius: var(--msm-radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.msm-kv-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--msm-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.msm-kv-value {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--msm-navy);
+  word-break: break-word;
+}
+
+/* Footer */
+.msm-footer {
+  margin-top: 2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--msm-border);
+  text-align: center;
+  color: var(--msm-muted);
+  font-size: 0.86rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .msm-hero {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .msm-owner-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .msm-hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .msm-kv-grid {
+    grid-template-columns: 1fr;
+  }
+}
