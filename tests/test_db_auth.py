@@ -366,3 +366,22 @@ def test_app_navigation_signup_dashboard_logout_login(
     at_login.run()
     assert not at_login.exception
     assert at_login.session_state["auth_user"]["email"] == "ayesha@example.com"
+
+
+def test_about_page_privacy_and_limitations(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    db_file = tmp_path / "about_test.db"
+    connection.init_db(db_file)
+    monkeypatch.setattr(connection, "DB_PATH", db_file)
+
+    at = AppTest.from_file(str(BASE_DIR / "pages" / "about.py"), default_timeout=15)
+    at.run()
+    assert not at.exception
+    combined = "\n".join(m.value for m in at.markdown)
+    assert "Google's Gemini API" in combined
+    assert "Do not upload confidential" in combined
+    assert "never to be displayed again in full" in combined
+    assert "Scanned PDF OCR" in combined
+    assert "Email verification" in combined
+    assert "no student project can claim complete privacy or guarantee full security" in " ".join(combined.split())

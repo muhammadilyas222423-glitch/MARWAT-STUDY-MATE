@@ -381,6 +381,62 @@ select:focus-visible {
   font-size: 0.73rem;
 }
 
+/* Info Grid & Notice Boxes (About / Privacy) */
+.msm-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.msm-info-panel {
+  background: var(--msm-surface-alt);
+  border: 1px solid var(--msm-border);
+  border-top: 3px solid var(--msm-blue);
+  border-radius: var(--msm-radius-sm);
+  padding: 1rem 1.15rem;
+}
+
+.msm-info-panel h4 {
+  margin: 0 0 0.45rem 0;
+  font-size: 0.98rem;
+  color: var(--msm-navy);
+}
+
+.msm-info-panel p,
+.msm-info-panel li {
+  color: var(--msm-slate);
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
+.msm-info-panel ul {
+  margin: 0.25rem 0 0 0;
+  padding-left: 1.15rem;
+}
+
+.msm-notice-box {
+  background: var(--msm-light-blue);
+  border-left: 4px solid var(--msm-blue);
+  border-radius: var(--msm-radius-sm);
+  padding: 0.95rem 1.15rem;
+  margin: 0.85rem 0;
+  color: var(--msm-navy);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.msm-caution-box {
+  background: var(--msm-warn-bg);
+  border-left: 4px solid #D97706;
+  border-radius: var(--msm-radius-sm);
+  padding: 0.95rem 1.15rem;
+  margin-top: 0.85rem;
+  color: var(--msm-warn-fg);
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
 /* Footer */
 .msm-footer {
   margin-top: 2rem;

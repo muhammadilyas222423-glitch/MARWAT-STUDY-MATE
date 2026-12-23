@@ -30,7 +30,12 @@ Last updated: 2026-12-24 (Phase 2 — Database, Authentication & Navigation comp
   - Replaced `st.switch_page("pages/dashboard.py")` after login/signup with `st.rerun()` so `app.py` cleanly switches navigation trees.
   - Changed sidebar `Log out` button to `on_click=logout_user` after `AppTest` caught that the inline `if st.sidebar.button(...)` branch was bypassed during logout reruns.
 - **Tests (`tests/test_db_auth.py` + `tests/test_setup.py`):**
-  - Ran `pytest -v`: **15 passed in 17.43s** (schema/pragmas, Argon2 hashing, signup validation & duplicates, generic login error & lockout/unlock, password change, strict user-A vs user-B isolation & cascading deletes, and Streamlit `AppTest` flows for landing/signup/dashboard/quick-actions/logout/login).
+  - Re-ran `pytest -v --tb=short` (after upgrading Privacy & Version 1 Limitations on `pages/about.py`).
+  - Compiled all **32** Python files across `app.py`, `pages/`, and `src/` with `py_compile`: **0 errors**.
+  - Verified live local database `data/marwat_study_mate.db`: all **11 tables** exist, `journal_mode = wal`, `foreign_keys = 1`, `0` stray test users.
+  - Checked `app.py` diagnostics in detail (lines 10, 72, 131): confirmed the single `app.py` on disk is **98 lines** (`3,468 bytes`, balanced parentheses depth = `0`), with `from __future__ import annotations` already on line 3, line 72 = `else:`, and no line 131. Pyright diagnostics in the IDE come from a different/unsaved Hot-Exit buffer (cursor on line 198).
+- **Privacy & Version 1 Limitations (`pages/about.py`, `assets/styles.css`):**
+  - Redesigned into a structured, student-friendly layout covering Gemini data transmission notice, BYOK API key handling (never exposed in UI/logs/plaintext DB), v1 limitations, planned future features (scanned PDF OCR, email verification, password reset), and honest security disclaimers (no claim of complete privacy or guaranteed security).
 
 ## Untested in Phase 2
 - **Live visual browser inspection (desktop & mobile widths):** Chrome DevTools remote debugging was not enabled in Phase 1; verify visually at `http://localhost:8501` (or enable remote debugging at `chrome://inspect/#remote-debugging` for automated checks).
