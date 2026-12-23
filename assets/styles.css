@@ -272,6 +272,115 @@ select:focus-visible {
   word-break: break-word;
 }
 
+/* Stat Cards */
+.msm-stat-card {
+  background: var(--msm-surface);
+  border: 1px solid var(--msm-border);
+  border-radius: var(--msm-radius);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--msm-shadow);
+  margin-bottom: 0.75rem;
+}
+
+.msm-stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--msm-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.msm-stat-value {
+  font-family: var(--msm-font-heading);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--msm-navy);
+  line-height: 1.1;
+}
+
+.msm-stat-sub {
+  font-size: 0.84rem;
+  color: var(--msm-muted);
+  margin-top: 0.3rem;
+}
+
+.msm-feature-card {
+  height: 100%;
+}
+
+/* Empty State */
+.msm-empty-state {
+  background: var(--msm-light-blue);
+  border: 1px dashed #93C5FD;
+  border-radius: var(--msm-radius);
+  padding: 1.6rem 1.4rem;
+  text-align: center;
+  margin: 0.75rem 0 1rem 0;
+}
+
+.msm-empty-state h3 {
+  margin: 0 0 0.35rem 0;
+  color: var(--msm-navy);
+  font-size: 1.05rem;
+}
+
+.msm-empty-state p {
+  margin: 0;
+  color: var(--msm-slate);
+  font-size: 0.94rem;
+}
+
+/* Sidebar Brand & User Status */
+.msm-sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.25rem 0 0.85rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 0.75rem;
+}
+
+.msm-sb-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.msm-sb-title {
+  font-family: var(--msm-font-heading);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.msm-sb-sub {
+  font-size: 0.75rem;
+  color: #CBD5E1;
+}
+
+.msm-sb-user {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.msm-sb-user-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 0.35rem;
+  word-break: break-word;
+}
+
+.msm-sb-status .msm-badge {
+  font-size: 0.73rem;
+}
+
 /* Footer */
 .msm-footer {
   margin-top: 2rem;

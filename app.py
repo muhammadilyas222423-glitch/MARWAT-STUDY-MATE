@@ -1,30 +1,15 @@
-"""MARWAT STUDY MATE — Phase 1 entry point.
-
-This shell verifies project configuration, theme, assets, and installed
-dependencies. Full multipage navigation, authentication, and AI features are
-introduced in Phases 2–9 according to the approved implementation plan.
-"""
+"""MARWAT STUDY MATE — Main entry point and role-based multipage navigation."""
 
 from __future__ import annotations
 
-import html
-import sys
-
 import streamlit as st
 
-from src.config import (
-    APP_NAME,
-    APP_PHASE,
-    APP_TAGLINE,
-    DEFAULT_TEXT_MODEL,
-    EMBEDDING_DIM,
-    EMBEDDING_MODEL,
-    FAST_TEXT_MODEL,
-    LOGO_PATH,
-    OWNER_NAME,
-    OWNER_PHOTO_PATH,
-)
-from src.ui.theme import image_to_data_uri, load_css, render_owner_card
+from src.auth.session import get_current_user, init_session_state, logout_user
+from src.config import APP_NAME, APP_TAGLINE, LOGO_PATH
+from src.db.connection import db_session, init_db
+from src.db.repositories import get_api_credential_meta
+from src.ui.components import render_sidebar_brand
+from src.ui.theme import load_css
 
 st.set_page_config(
     page_title=f"{APP_NAME} | {APP_TAGLINE}",
@@ -33,91 +18,80 @@ st.set_page_config(
     initial_sidebar_state="auto",
 )
 
+# Ensure SQLite schema exists on startup (idempotent).
+init_db()
+init_session_state()
 load_css()
 
 
+def _build_logged_out_navigation():
+    """Visitors who are not logged in see ONLY Landing, Sign up, Log in, About."""
+    return st.navigation(
+        {
+            "Explore": [
+                st.Page("pages/landing.py", title="Landing", icon=":material/home:", default=True),
+                st.Page("pages/about.py", title="About", icon=":material/info:"),
+            ],
+            "Account": [
+                st.Page("pages/login.py", title="Log in", icon=":material/login:"),
+                st.Page("pages/signup.py", title="Sign up", icon=":material/person_add:"),
+            ],
+        }
+    )
+
+
+def _build_logged_in_navigation():
+    """Authenticated students see the full study workspace navigation."""
+    return st.navigation(
+        {
+            "Workspace": [
+                st.Page("pages/dashboard.py", title="Dashboard", icon=":material/dashboard:", default=True),
+                st.Page("pages/my_lectures.py", title="My Lectures", icon=":material/menu_book:"),
+                st.Page("pages/chat.py", title="Chat with Lectures", icon=":material/chat:"),
+            ],
+            "Study Tools": [
+                st.Page("pages/summaries.py", title="Summaries", icon=":material/summarize:"),
+                st.Page("pages/mcqs.py", title="MCQs", icon=":material/quiz:"),
+                st.Page("pages/quizzes.py", title="Quizzes", icon=":material/assignment:"),
+                st.Page("pages/questions.py", title="Questions", icon=":material/help:"),
+                st.Page("pages/flashcards.py", title="Flashcards", icon=":material/style:"),
+            ],
+            "Account": [
+                st.Page("pages/history.py", title="History", icon=":material/history:"),
+                st.Page("pages/settings.py", title="Settings", icon=":material/settings:"),
+            ],
+        }
+    )
+
+
 def main() -> None:
-    """Render the Phase 1 setup verification shell."""
-    logo_html = ""
-    if LOGO_PATH.is_file():
-        logo_uri = image_to_data_uri(LOGO_PATH, "image/svg+xml")
-        logo_html = f'<img src="{logo_uri}" alt="{html.escape(APP_NAME)} logo" />'
+    user = get_current_user()
+    if user is None:
+        render_sidebar_brand()
+        pg = _build_logged_out_navigation()
+    else:
+        api_status = "Not connected"
+        if st.session_state.get("session_api_key"):
+            api_status = "Connected"
+        else:
+            with db_session() as conn:
+                meta = get_api_credential_meta(conn, user_id=int(user["id"]))
+                if meta:
+                    api_status = str(meta["status"])
 
-    st.markdown(
-        f"""
-        <div class="msm-hero">
-          <div class="msm-brand-row">
-            {logo_html}
-            <div>
-              <div class="msm-brand-name">{html.escape(APP_NAME)}</div>
-              <div class="msm-brand-sub">{html.escape(APP_PHASE)}</div>
-            </div>
-          </div>
-          <span class="msm-hero-eyebrow">Environment Ready</span>
-          <h1>{html.escape(APP_NAME)}</h1>
-          <p>{html.escape(APP_TAGLINE)}. Project structure, theme tokens, Python virtual environment, and verified dependencies are configured and ready for Phase 2 (Database, Authentication &amp; Navigation).</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        render_sidebar_brand(user=user, api_status=api_status)
+        pg = _build_logged_in_navigation()
 
-    st.subheader("Setup Verification")
-    py_version = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
-    photo_status = (
-        "owner.jpg detected"
-        if OWNER_PHOTO_PATH.is_file()
-        else "Using MIM initials placeholder (add assets/owner.jpg anytime)"
-    )
+        st.sidebar.divider()
+        st.sidebar.button(
+            "Log out",
+            key="logout_btn",
+            icon=":material/logout:",
+            use_container_width=True,
+            on_click=logout_user,
+        )
 
-    st.markdown(
-        f"""
-        <div class="msm-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-            <h3 style="margin:0;">Active Configuration</h3>
-            <span class="msm-badge msm-badge-ok">Phase 1 Complete</span>
-          </div>
-          <div class="msm-kv-grid">
-            <div class="msm-kv-item">
-              <div class="msm-kv-label">Python Runtime</div>
-              <div class="msm-kv-value">{html.escape(py_version)}</div>
-            </div>
-            <div class="msm-kv-item">
-              <div class="msm-kv-label">Default Text Model</div>
-              <div class="msm-kv-value">{html.escape(DEFAULT_TEXT_MODEL)}</div>
-            </div>
-            <div class="msm-kv-item">
-              <div class="msm-kv-label">Fast Text Model</div>
-              <div class="msm-kv-value">{html.escape(FAST_TEXT_MODEL)}</div>
-            </div>
-            <div class="msm-kv-item">
-              <div class="msm-kv-label">Embedding Model</div>
-              <div class="msm-kv-value">{html.escape(EMBEDDING_MODEL)} ({EMBEDDING_DIM}d)</div>
-            </div>
-            <div class="msm-kv-item">
-              <div class="msm-kv-label">Owner Photo</div>
-              <div class="msm-kv-value">{html.escape(photo_status)}</div>
-            </div>
-            <div class="msm-kv-item">
-              <div class="msm-kv-label">Next Milestone</div>
-              <div class="msm-kv-value">Phase 2: Database, Auth &amp; Navigation</div>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    st.subheader("Project Owner")
-    render_owner_card()
-
-    st.markdown(
-        f"""
-        <div class="msm-footer">
-          {html.escape(APP_NAME)} &bull; Built by {html.escape(OWNER_NAME)} &bull; IMSciences, Peshawar, Pakistan
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    pg.run()
 
 
 if __name__ == "__main__":
