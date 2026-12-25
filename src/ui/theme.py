@@ -35,7 +35,7 @@ def image_to_data_uri(path: Path, mime_type: str) -> str:
 def render_owner_card(photo_path: Path = OWNER_PHOTO_PATH) -> None:
     """Render the owner introduction card.
 
-    Displays assets/owner.jpg when provided by the owner, cropped cleanly as a
+    Displays assets/owner.webp when provided by the owner, cropped cleanly as a
     circle without distortion. Otherwise shows a neat circular "MIM" placeholder.
     """
     safe_name = html.escape(OWNER_NAME)
@@ -44,7 +44,7 @@ def render_owner_card(photo_path: Path = OWNER_PHOTO_PATH) -> None:
     safe_initials = html.escape(OWNER_INITIALS)
 
     if photo_path.is_file():
-        data_uri = image_to_data_uri(photo_path, "image/jpeg")
+        data_uri = image_to_data_uri(photo_path, "image/webp")
         avatar_html = (
             f'<img class="msm-owner-avatar-img" src="{data_uri}" '
             f'alt="{safe_name}" />'

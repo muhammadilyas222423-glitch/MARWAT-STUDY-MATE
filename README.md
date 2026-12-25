@@ -1,44 +1,43 @@
 # MARWAT STUDY MATE
+AI study companion built with Streamlit, SQLite, FAISS and Gemini.
+Developer: Muhammad Ilyas Marwat, BS Artificial Intelligence, IMSciences Peshawar.
 
-**Your AI-Powered Smart Learning Companion**
+## Features
+Accounts, lecture PDF upload, chat with page references, summaries, MCQs, questions,
+flashcards, quizzes, dashboard, history and settings.
 
-Built by **Muhammad Ilyas Marwat** (BS Artificial Intelligence, 5th Semester) at the Institute of Management Sciences (IMSciences), Peshawar, Pakistan.
+## Install (Windows 10/11, Python 3.14)
+In PowerShell, inside the project folder:
 
-> Status: **Phase 1 — Project Setup complete.** Full authentication, database, BYOK Gemini settings, RAG pipeline, study tools, and documentation are being built phase by phase.
+    py -3.14 -m venv .venv
+    .\.venv\Scripts\python -m pip install -r requirements.txt
+    if (!(Test-Path .env)) { Copy-Item .env.example .env }
+    .\.venv\Scripts\python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 
-## Quick Start (Windows PowerShell)
+If APP_ENCRYPTION_KEY in `.env` is still the placeholder, replace it with the printed key.
+Keep an existing real key: changing it makes saved Gemini keys unreadable.
 
-```powershell
-# 1. Create and activate the virtual environment
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+    .\.venv\Scripts\python -m streamlit run app.py
+    .\.venv\Scripts\python -m pytest -v
 
-# 2. Install pinned dependencies
-pip install -r requirements.txt
+## Test with your own Gemini key
+1. Create a key in Google AI Studio.
+2. Sign up, then connect the key in Settings. Never paste it into code or chat.
+3. Upload a 2-3 page text PDF.
+4. Ask a question and check the answer against the listed pages.
+5. Generate a summary, flashcards and a quiz; check History and Dashboard; log out.
 
-# 3. Copy environment template and generate APP_ENCRYPTION_KEY
-Copy-Item .env.example .env
-python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-# Paste the printed value into .env as APP_ENCRYPTION_KEY=<value>
+## Security and privacy
+- Passwords are hashed with Argon2; repeated failed logins lock the account temporarily.
+- A Gemini key is saved only if you tick "Remember my key", encrypted with Fernet.
+- Lecture text is sent to Google's Gemini API.
+- Uploaded PDFs and the database in `data/` are NOT encrypted. Do not share that folder.
 
-# 4. Run the application
-streamlit run app.py
-```
+## Limits
+PDFs up to 20 MB and 200 pages; no scanned PDFs. One embedding request per chunk,
+so large files may hit quota. A browser refresh may log you out. Intended for local use;
+public hosting needs further security work.
 
-## Quick Start (macOS / Linux)
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-# Paste the printed value into .env as APP_ENCRYPTION_KEY=<value>
-streamlit run app.py
-```
-
-## Important Notes
-- **Bring Your Own Key (BYOK):** Do **not** set `GEMINI_API_KEY` or `GOOGLE_API_KEY` in `.env`. Students will connect their own Google AI Studio key directly inside the app's Settings page (starting in Phase 3).
-- **Encryption key:** `APP_ENCRYPTION_KEY` is required to encrypt remembered API keys. If it is lost or rotated, students will need to reconnect their keys. Never commit `.env`.
-- **Owner photo:** Add your photo as `assets/owner.jpg` at any time. Until then, the app displays a circular `MIM` initials placeholder.
-- **Version 1 limitations:** Email verification and password reset are not included in v1.
+## Troubleshooting
+- Gemini request failed: check key, quota and internet, or pick Flash-Lite in Settings.
+- Encryption key error: check APP_ENCRYPTION_KEY in `.env`, then restart.

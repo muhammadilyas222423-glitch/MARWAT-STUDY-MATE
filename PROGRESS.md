@@ -49,3 +49,21 @@ Last updated: 2026-12-24 (Phase 2 — Database, Authentication & Navigation comp
 - Full browser refresh may log out a student because auth is held in Streamlit server `session_state` (by design for v1 security).
 - Email verification and password reset are not included in v1 (noted in UI and README).
 - `st.testing.v1.AppTest` retains its subpage script target after `st.switch_page`; our automated test covers each transition cleanly, and real Streamlit browsers re-enter `app.py` on every rerun.
+
+## Batch: Settings and encryption
+Done: encryption.py, encryption tests, Settings page (key, preferences, name, password, account deletion).
+
+## Batch: lectures, chat, study tools
+Done: PDF upload/delete, RAG, chat with page references, summaries, MCQs, questions, flashcards (generate and download).
+Not done: interactive quizzes, flashcard review, dashboard, history, landing/UI, README, live Gemini test.
+
+## Batch: remaining screens
+Done: flashcard review with saved sets, interactive quizzes, dashboard statistics, History, landing additions, small style changes.
+Tested only with a simulated Gemini. Not done: README, full UI redesign, security review, live end-to-end test.
+
+## Final QA
+Done: README, focused security review and fixes, landing additions, simulated journey test. 27 passed, 1 skipped.
+Not done: live Gemini test, Chrome/Windows check, independent security audit.
+
+## Fix: chat and generation
+Cause: genai.Client was garbage-collected before the request was sent. Added sanitized error logging and tests/test_gemini.py. Live Gemini test still pending.

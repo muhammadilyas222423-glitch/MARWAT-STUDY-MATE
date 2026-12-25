@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import html
+import textwrap
 from typing import Any
 
 import streamlit as st
 
-from src.config import APP_NAME, LOGO_PATH, OWNER_NAME
+from src.config import APP_NAME, LOGO_PATH, OWNER_NAME, OWNER_PHOTO_PATH
 from src.ui.theme import image_to_data_uri
 
 
@@ -18,7 +19,8 @@ def render_hero(
     eyebrow: str = "",
     show_logo: bool = True,
 ) -> None:
-    """Render the branded navy-to-blue hero banner with escaped text."""
+    """Render the branded hero banner with a large owner portrait."""
+
     logo_html = ""
     if show_logo and LOGO_PATH.is_file():
         logo_uri = image_to_data_uri(LOGO_PATH, "image/svg+xml")
@@ -28,20 +30,35 @@ def render_hero(
             f'<div><div class="msm-brand-name">{html.escape(APP_NAME)}</div></div>'
             f"</div>"
         )
+
+    photo_html = ""
+    if OWNER_PHOTO_PATH.is_file():
+        photo_uri = image_to_data_uri(OWNER_PHOTO_PATH, "image/webp")
+        photo_html = (
+            f'<div class="msm-hero-photo-wrap">'
+            f'<img class="msm-hero-photo" src="{photo_uri}" '
+            f'alt="{html.escape(OWNER_NAME)}" />'
+            f'</div>'
+        )
+
     eyebrow_html = (
-        f'<span class="msm-hero-eyebrow">{html.escape(eyebrow)}</span>' if eyebrow else ""
+        f'<span class="msm-hero-eyebrow">{html.escape(eyebrow)}</span>'
+        if eyebrow else ""
     )
-    st.markdown(
-        f"""
-        <div class="msm-hero">
-          {logo_html}
-          {eyebrow_html}
-          <h1>{html.escape(title)}</h1>
-          <p>{html.escape(subtitle)}</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+
+    hero_html = textwrap.dedent(f"""
+    <div class="msm-hero">
+      <div class="msm-hero-content">
+        {logo_html}
+        {eyebrow_html}
+        <h1>{html.escape(title)}</h1>
+        <p>{html.escape(subtitle)}</p>
+      </div>
+      {photo_html}
+    </div>
+    """)
+
+    st.html(hero_html)
 
 
 def render_status_badge(label: str, variant: str = "info") -> str:

@@ -67,3 +67,19 @@ with s3:
 st.markdown("### Meet the Creator")
 render_owner_card()
 render_footer()
+
+st.divider()
+st.subheader("Study smarter from your own lectures")
+for column, (title, text) in zip(st.columns(3), (
+        ("Ask", "Chat with a PDF lecture and see which pages were used."),
+        ("Revise", "Create summaries, questions and flashcards."),
+        ("Practise", "Take quizzes and track your scores."))):
+    with column.container(border=True):
+        st.markdown(f"**{title}**")
+        st.write(text)
+
+st.subheader("How it works")
+for column, step in zip(st.columns(4), (
+        "1. Create an account", "2. Connect your Gemini key",
+        "3. Upload a lecture PDF", "4. Study and take quizzes")):
+    column.info(step)

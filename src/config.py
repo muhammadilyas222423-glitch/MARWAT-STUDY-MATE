@@ -31,7 +31,7 @@ OWNER_INSTITUTE: str = "Institute of Management Sciences (IMSciences), Peshawar,
 ASSETS_DIR: Path = BASE_DIR / "assets"
 LOGO_PATH: Path = ASSETS_DIR / "logo.svg"
 STYLES_PATH: Path = ASSETS_DIR / "styles.css"
-OWNER_PHOTO_PATH: Path = ASSETS_DIR / "owner.jpg"
+OWNER_PHOTO_PATH: Path = ASSETS_DIR / "owner.webp"
 
 DATA_DIR: Path = BASE_DIR / "data"
 DB_PATH: Path = DATA_DIR / "marwat_study_mate.db"
